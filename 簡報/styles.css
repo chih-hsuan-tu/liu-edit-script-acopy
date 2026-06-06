@@ -1074,4 +1074,5 @@ body {
 .act-desc{ font-size:24px; color:#3f3f3f; line-height:1.55; margin-bottom:12px; }
 
 /* P7/P8 單一來源框拉滿對齊 */
-.examples-row.single .ex-good{ flex:1 1 100%; width:100%; }
+.examples-row.single{ grid-template-columns: 1fr; }
+.el-method .mi{ display:block; margin-bottom:3px; }
