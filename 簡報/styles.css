@@ -1,0 +1,1077 @@
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body {
+  font-family: 'Noto Sans TC', 'Noto Sans', system-ui, -apple-system, sans-serif;
+  color: #333;
+  background: #c8ccd4;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+body {
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* === 自動縮放容器 === */
+#stage {
+  width: 1920px;
+  transform-origin: 0 0;
+  padding: 24px 0 0;
+}
+.slide { margin-left: auto; margin-right: auto; }
+
+/* === 頁面共用 === */
+.slide {
+  display: flex;
+  flex-direction: column;
+  width: 1920px;
+  height: 1080px;
+  background: #F5F7FB;
+  position: relative;
+  margin: 0 auto 28px;
+  padding: 70px 90px 90px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+  transform-origin: top center;
+}
+.tab {
+  color: #002598;
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+}
+.title {
+  color: #1a1a1a;
+  font-size: 52px;
+  font-weight: 700;
+  padding-bottom: 24px;
+  border-bottom: 2px solid #c8d2e6;
+  margin-bottom: 50px;
+  letter-spacing: 0.5px;
+  line-height: 1.3;
+}
+.bottom-note {
+  position: absolute;
+  bottom: 42px;
+  left: 90px;
+  right: 90px;
+  font-size: 26px;
+  color: #525252;
+  font-style: italic;
+}
+
+/* === 條列式 === */
+.bullets { list-style: none; padding-left: 0; }
+.bullets > li {
+  font-size: 38px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 30px;
+  padding-left: 48px;
+  position: relative;
+  line-height: 1.5;
+}
+.bullets > li::before {
+  content: '●';
+  position: absolute;
+  left: 0;
+  top: 4px;
+  color: #002598;
+  font-size: 28px;
+}
+.bullets > li > ul { padding-left: 8px; margin-top: 14px; list-style: none; }
+.bullets > li > ul > li {
+  font-size: 26px;
+  font-weight: 400;
+  color: #3f3f3f;
+  margin-bottom: 12px;
+  padding-left: 36px;
+  position: relative;
+  line-height: 1.65;
+}
+.bullets > li > ul > li::before {
+  content: '○';
+  position: absolute;
+  left: 0;
+  top: 2px;
+  color: #888;
+  font-size: 22px;
+}
+
+/* === 封面 === */
+.cover {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 0 120px;
+}
+.cover-num {
+  font-size: 180px;
+  font-weight: 900;
+  color: #002598;
+  line-height: 1.1;
+  margin-bottom: 30px;
+  letter-spacing: 2px;
+}
+.cover-divider {
+  width: 820px;
+  height: 2px;
+  background: #b0bcd6;
+  margin: 16px 0 56px;
+}
+.cover-title {
+  font-size: 64px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 60px;
+  letter-spacing: 1px;
+  line-height: 1.4;
+}
+.cover-author {
+  font-size: 36px;
+  color: #3f3f3f;
+  letter-spacing: 1px;
+}
+
+/* === 卡片網格（2×2 或 1×N）=== */
+.tools-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+  margin-top: 14px;
+}
+.tools-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.tools-grid.cols-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+.tool-card {
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #dde3ef;
+}
+.tool-card-header {
+  background: #002598;
+  color: white;
+  padding: 26px 40px;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+.tool-card-body {
+  padding: 32px 40px 36px;
+  background: #F8FAFE;
+  min-height: 180px;
+}
+.tool-card-en {
+  font-size: 24px;
+  color: #002598;
+  font-weight: 700;
+  margin-bottom: 14px;
+  letter-spacing: 0.3px;
+}
+.tool-card-desc {
+  font-size: 26px;
+  color: #333333;
+  line-height: 1.6;
+}
+
+/* === 方法論分述（簡版）=== */
+.def-label {
+  display: inline-block;
+  background: #002598;
+  color: white;
+  font-size: 26px;
+  font-weight: 700;
+  padding: 12px 36px;
+  margin-bottom: 26px;
+  letter-spacing: 0.5px;
+}
+.def-text {
+  font-size: 38px;
+  font-weight: 500;
+  color: #1a1a1a;
+  margin-bottom: 18px;
+  line-height: 1.5;
+}
+.scenario-lead { font-size: 34px; font-weight: 700; color: #1a1a1a; margin-bottom: 18px; line-height: 1.4; }
+.scenario-list { list-style: none; padding-left: 0; margin: 0 0 18px; }
+.scenario-list li { font-size: 30px; font-weight: 500; color: #1a1a1a; line-height: 1.5; margin-bottom: 14px; padding-left: 40px; position: relative; }
+.scenario-list li::before { content: '●'; position: absolute; left: 0; top: 3px; color: #002598; font-size: 20px; }
+.steps-box {
+  background: #ECEFF7;
+  padding: 40px 50px;
+  border-radius: 6px;
+  margin-bottom: 32px;
+}
+.steps-label {
+  display: inline-block;
+  background: #C49A36;
+  color: white;
+  font-size: 24px;
+  font-weight: 700;
+  padding: 10px 30px;
+  margin-bottom: 24px;
+  letter-spacing: 0.5px;
+}
+.steps-list { list-style: none; padding-left: 0; }
+.steps-list li {
+  font-size: 30px;
+  color: #1a1a1a;
+  margin-bottom: 16px;
+  padding-left: 42px;
+  position: relative;
+  line-height: 1.6;
+}
+.steps-list li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: #C49A36;
+  font-size: 28px;
+}
+.note-quote {
+  background: #fff;
+  border-left: 6px solid #002598;
+  padding: 26px 36px;
+  font-size: 28px;
+  color: #333;
+  line-height: 1.7;
+  font-style: italic;
+}
+
+/* === 方法論分述（完整版 - 五色塊）=== */
+.principle-box {
+  background: #ECEFF7;
+  padding: 20px 40px;
+  margin-bottom: 14px;
+  border-radius: 6px;
+}
+.principle-label {
+  display: inline-block;
+  background: #C49A36;
+  color: white;
+  font-size: 24px;
+  font-weight: 700;
+  padding: 10px 30px;
+  margin-bottom: 18px;
+  letter-spacing: 0.5px;
+}
+.principle-list { list-style: none; padding-left: 0; }
+.principle-list li {
+  font-size: 26px;
+  color: #1a1a1a;
+  margin-bottom: 7px;
+  padding-left: 36px;
+  position: relative;
+  line-height: 1.55;
+}
+.principle-list li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: #C49A36;
+  font-size: 26px;
+}
+.examples-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+  margin: 16px 0 0;
+}
+.examples-row + .note-quote { margin-top: 28px; }
+.ex-good, .ex-bad {
+  padding: 26px 34px;
+  border-radius: 8px;
+  min-height: 180px;
+}
+.ex-good { background: #EAF6EE; border: 2px solid #b8d9bf; }
+.ex-bad { background: #FBEAEA; border: 2px solid #e6c0c0; }
+.ex-label {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+.ex-good .ex-label { color: #2E7D32; }
+.ex-bad .ex-label { color: #C62828; }
+.ex-text {
+  font-size: 28px;
+  line-height: 1.6;
+  color: #333;
+}
+
+/* === KTA 三點橫排 === */
+.kta-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 36px;
+  margin-top: 60px;
+}
+.kta-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+.kta-grid.cols-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+.kta-card {
+  background: white;
+  border: 1px solid #dde3ef;
+  border-top: 6px solid #002598;
+  border-radius: 6px;
+  padding: 44px 36px 48px;
+  min-height: 380px;
+}
+.kta-num {
+  font-size: 52px;
+  font-weight: 900;
+  color: #002598;
+  margin-bottom: 18px;
+  line-height: 1;
+}
+.kta-head {
+  font-size: 32px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 18px;
+  line-height: 1.4;
+}
+.kta-text {
+  font-size: 26px;
+  color: #3f3f3f;
+  line-height: 1.7;
+}
+.kta-sub {
+  font-size: 27px;
+  font-weight: 700;
+  color: #002598;
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+.src-label {
+  display: inline-block;
+  background: #ECEFF7;
+  color: #002598;
+  font-size: 24px;
+  font-weight: 700;
+  padding: 8px 22px;
+  border-radius: 4px;
+}
+.combine-arrow {
+  text-align: center;
+  color: #C49A36;
+  font-weight: 700;
+  font-size: 26px;
+  margin: 12px 0;
+}
+.kta-prep { margin-top: 16px; padding-top: 12px; border-top: 1px dashed #cdd5e6; }
+.kta-prep-label { color: #002598; font-weight: 700; font-size: 24px; margin-bottom: 6px; }
+.kta-prep-list { margin: 0; padding-left: 24px; color: #525252; font-size: 24px; line-height: 1.65; }
+.kta-prep-list li { margin-bottom: 2px; }
+
+/* === 行動建議 / 學習重點 條列卡片 === */
+.action-list { list-style: none; padding-left: 0; margin-top: 12px; }
+.action-list > li {
+  background: white;
+  border-left: 8px solid #002598;
+  padding: 32px 40px 32px 44px;
+  margin-bottom: 26px;
+  border-radius: 6px;
+  border-right: 1px solid #e0e6f0;
+  border-top: 1px solid #e0e6f0;
+  border-bottom: 1px solid #e0e6f0;
+}
+.action-list .head {
+  font-size: 32px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 12px;
+}
+.action-list .desc {
+  font-size: 26px;
+  color: #3f3f3f;
+  line-height: 1.7;
+}
+.action-q { margin: 16px 0 0; padding-left: 32px; }
+.action-q li { font-size: 26px; color: #3f3f3f; line-height: 1.6; margin-bottom: 10px; padding-left: 6px; }
+.action-q li::marker { color: #002598; font-weight: 700; }
+.action-list.tight > li { padding: 22px 40px 22px 44px; margin-bottom: 20px; }
+.action-list.tight .head { margin-bottom: 6px; }
+.action-list.tight .action-q { margin-top: 8px; }
+.action-list.tight .action-q li { margin-bottom: 6px; }
+
+/* === 表格 === */
+.matrix-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 14px;
+  background: white;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.matrix-table thead th {
+  background: #002598;
+  color: white;
+  padding: 16px 26px;
+  font-size: 26px;
+  font-weight: 700;
+  text-align: left;
+  letter-spacing: 0.3px;
+}
+.matrix-table tbody tr:nth-child(odd) { background: #F8FAFE; }
+.matrix-table tbody tr:nth-child(even) { background: #F2F4FB; }
+.matrix-table tbody td {
+  padding: 15px 26px;
+  font-size: 26px;
+  color: #333;
+  line-height: 1.55;
+  vertical-align: top;
+  border-bottom: 1px solid #e7ecf5;
+}
+.matrix-table tbody td:first-child {
+  font-weight: 700;
+  color: #1a1a1a;
+  width: 22%;
+}
+.matrix-table tbody td.highlight {
+  color: #002598;
+  font-weight: 700;
+}
+/* 2-2 案例表：第三欄「釐清後」整欄統一藍色粗體 */
+.ps-table tbody td:nth-child(3) { color: #002598; font-weight: 700; }
+
+/* === 矩陣四象限 === */
+.quadrant {
+  display: grid;
+  grid-template-columns: 60px 1fr 1fr;
+  grid-template-rows: 60px 1fr 1fr;
+  gap: 0;
+  margin-top: 20px;
+  height: 720px;
+}
+.q-y-axis {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  writing-mode: vertical-rl;
+  font-size: 28px;
+  font-weight: 700;
+  color: #002598;
+}
+.q-x-axis {
+  grid-column: 2 / span 2;
+  grid-row: 1;
+  text-align: center;
+  font-size: 28px;
+  font-weight: 700;
+  color: #002598;
+  padding-top: 16px;
+}
+.q-cell {
+  border: 1.5px solid #c8d2e6;
+  padding: 36px;
+  background: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.q-cell .q-num {
+  font-size: 48px;
+  font-weight: 900;
+  color: #002598;
+  margin-bottom: 14px;
+}
+.q-cell .q-title {
+  font-size: 38px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 12px;
+}
+.q-cell .q-desc {
+  font-size: 30px;
+  color: #3f3f3f;
+  line-height: 1.6;
+}
+
+/* === 大數據展示 === */
+.stats-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 36px;
+  margin-top: 30px;
+}
+.stat-card {
+  background: white;
+  border-radius: 8px;
+  padding: 50px 36px;
+  text-align: center;
+  border: 1px solid #dde3ef;
+}
+.stat-num {
+  font-size: 110px;
+  font-weight: 900;
+  color: #002598;
+  line-height: 1;
+  margin-bottom: 18px;
+}
+.stat-label {
+  font-size: 28px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 14px;
+}
+.stat-source {
+  font-size: 26px;
+  color: #525252;
+  line-height: 1.6;
+}
+
+/* === 階段進度（職涯五階段）=== */
+.stage-list { list-style: none; padding: 0; margin-top: 10px; }
+.stage-list > li {
+  display: flex;
+  align-items: center;
+  background: white;
+  border-radius: 6px;
+  padding: 18px 36px;
+  margin-bottom: 14px;
+  border-left: 8px solid #002598;
+  border-right: 1px solid #e0e6f0;
+  border-top: 1px solid #e0e6f0;
+  border-bottom: 1px solid #e0e6f0;
+}
+.stage-list .stage-num {
+  font-size: 44px;
+  font-weight: 900;
+  color: #002598;
+  width: 90px;
+  flex-shrink: 0;
+  line-height: 1;
+}
+.stage-list .stage-body { flex: 1; }
+.stage-list .stage-head {
+  font-size: 30px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 6px;
+}
+.stage-list .stage-desc {
+  font-size: 28px;
+  color: #3f3f3f;
+  line-height: 1.5;
+}
+
+/* === 進階大人之路（橫向）=== */
+.maturity-row {
+  display: grid;
+  grid-template-columns: 1fr 60px 1fr 60px 1fr;
+  align-items: stretch;
+  margin-top: 50px;
+  gap: 0;
+}
+.maturity-card {
+  background: white;
+  border-radius: 8px;
+  padding: 56px 40px;
+  min-height: 260px;
+  text-align: center;
+  border: 2px solid #c8d2e6;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.maturity-card.highlight {
+  background: #002598;
+  color: white;
+  border-color: #002598;
+}
+.maturity-card .m-title {
+  font-size: 42px;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+.maturity-card .m-desc {
+  font-size: 28px;
+  line-height: 1.6;
+  opacity: 0.9;
+}
+.maturity-card.highlight .m-desc { opacity: 0.85; }
+.maturity-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 60px;
+  color: #b0bcd6;
+  font-weight: 300;
+}
+
+/* === BIC 範例對話 === */
+.bic-example {
+  background: white;
+  border-radius: 8px;
+  padding: 40px 50px;
+  border-left: 8px solid #002598;
+  margin-top: 14px;
+}
+.bic-row {
+  display: grid;
+  grid-template-columns: 70px 1fr;
+  align-items: start;
+  gap: 24px;
+  margin-bottom: 26px;
+}
+.bic-row:last-child { margin-bottom: 0; }
+.bic-tag {
+  background: #002598;
+  color: white;
+  font-size: 24px;
+  font-weight: 700;
+  padding: 8px 0;
+  text-align: center;
+  border-radius: 4px;
+}
+.bic-text {
+  font-size: 26px;
+  color: #333;
+  line-height: 1.7;
+  padding-top: 4px;
+}
+
+/* === 反面提醒清單（禁忌行為）=== */
+.avoid-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.avoid-list > li {
+  background: #FBEAEA;
+  border: 2px solid #e6c0c0;
+  border-radius: 8px;
+  padding: 28px 36px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.avoid-list .ax {
+  font-size: 36px;
+  font-weight: 900;
+  color: #C62828;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.avoid-list .ax-text {
+  font-size: 26px;
+  color: #1a1a1a;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* === 備選頁標記 === */
+.draft-mark {
+  position: absolute;
+  top: 36px;
+  right: 90px;
+  background: #C49A36;
+  color: white;
+  padding: 10px 26px;
+  font-size: 22px;
+  font-weight: 700;
+  border-radius: 4px;
+}
+
+/* === 頁碼 === */
+.page-num {
+  position: absolute;
+  bottom: 42px;
+  right: 90px;
+  font-size: 22px;
+  color: #aab1bf;
+  font-weight: 500;
+}
+
+/* === 高亮詞 === */
+.h-blue { color: #002598; font-weight: 700; }
+.h-gold { color: #C49A36; font-weight: 700; }
+
+/* === 柳育德：賽道圖（目標／現狀／Gap／Actions 路徑）=== */
+.racetrack { display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: 0; align-items: stretch; margin-top: 30px; min-height: 360px; }
+.rt-node { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 30px 24px; border-radius: 10px; }
+.rt-now { background: #ECEFF7; border: 2px solid #c8d2e6; }
+.rt-goal { background: #002598; color: #fff; }
+.rt-gap { background: transparent; position: relative; display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 20px 18px; }
+.rt-label { font-size: 26px; font-weight: 700; margin-bottom: 8px; }
+.rt-node .rt-sub { font-size: 24px; line-height: 1.5; }
+.rt-goal .rt-sub { color: #dbe3ff; }
+.rt-gap .gap-title { position: absolute; top: -6px; left: 50%; transform: translateX(-50%); font-size: 24px; font-weight: 700; color: #C49A36; }
+.rt-action { background: #fff; border: 1.5px solid #c8d2e6; border-radius: 999px; padding: 12px 20px; font-size: 24px; color: #1a1a1a; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,.06); }
+.rt-action b { color: #002598; }
+.rt-stack { margin-top: 22px; display: flex; flex-direction: column; gap: 12px; }
+.rt-stack .rt-row { display: flex; align-items: center; gap: 16px; font-size: 26px; line-height: 1.5; }
+.rt-stack .rt-row .dot { width: 16px; height: 16px; border-radius: 50%; flex-shrink: 0; background: #002598; }
+.rt-stack .rt-row.gold .dot { background: #C49A36; }
+.rt-stack .rt-row .k { font-weight: 700; color: #1a1a1a; min-width: 0; }
+
+
+/* === 內容垂直填滿（稀疏頁置中、平均分配整頁）=== */
+.fill { flex: 1; display: flex; flex-direction: column; justify-content: flex-start; }
+.fill.spread { justify-content: space-evenly; }
+
+/* 放大賽道圖，接近滿版 */
+.racetrack { min-height: 560px; gap: 0; }
+.rt-label { font-size: 40px; }
+.rt-node .rt-sub { font-size: 32px; }
+.rt-gap .gap-title { font-size: 30px; }
+.rt-action { font-size: 32px; padding: 20px 26px; }
+.rt-stack .rt-row { font-size: 30px; }
+
+/* 對比欄（負責 vs 當責）放大 */
+.ex-label { font-size: 36px; }
+.ex-text { font-size: 30px; line-height: 1.5; }
+.ex-good, .ex-bad { padding: 28px 38px; min-height: 0; }
+
+/* === 柳育德：Issue Tree 樹狀圖（橫向分層）=== */
+.issuetree { display: flex; align-items: stretch; gap: 0; margin-top: 20px; }
+.it-root { display: flex; align-items: center; justify-content: center; text-align: center; background: #002598; color: #fff; border-radius: 10px; padding: 24px 22px; font-size: 30px; font-weight: 700; min-width: 200px; flex-shrink: 0; }
+.it-branches { display: flex; flex-direction: column; justify-content: center; gap: 16px; flex: 1; padding-left: 28px; }
+.it-l1 { display: flex; align-items: stretch; gap: 18px; }
+.it-l1 > .it-cat { background: #ECEFF7; border: 2px solid #c8d2e6; border-radius: 8px; padding: 16px 18px; font-size: 26px; font-weight: 700; color: #002598; display: flex; align-items: center; justify-content: center; text-align: center; min-width: 150px; flex-shrink: 0; }
+.it-leaves { display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.it-leaf { background: #fff; border: 1.5px solid #dde3ef; border-radius: 8px; padding: 12px 18px; font-size: 24px; color: #1a1a1a; line-height: 1.4; }
+.it-leaf b { color: #002598; }
+
+/* 效益×可行性 取捨矩陣（2×2，格內可放項目）=== */
+.payoff { display: grid; grid-template-columns: 56px 1fr 1fr; grid-template-rows: 56px 1fr 1fr; gap: 12px; margin-top: 18px; height: 600px; }
+.payoff .py-y { grid-column: 1; grid-row: 2 / span 2; writing-mode: vertical-rl; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 700; color: #002598; }
+.payoff .py-x { grid-column: 2 / span 2; grid-row: 1; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 700; color: #002598; }
+.payoff .py-cell { border: 1.5px solid #c8d2e6; border-radius: 10px; padding: 22px 26px; display: flex; flex-direction: column; }
+.payoff .py-cell .py-title { font-size: 28px; font-weight: 700; margin-bottom: 12px; }
+.payoff .py-cell .py-item { font-size: 24px; color: #1a1a1a; line-height: 1.5; margin-bottom: 6px; }
+.payoff .py-win { background: #EAF6EE; border-color: #b8d9bf; }
+.payoff .py-win .py-title { color: #2E7D32; }
+.payoff .py-bet { background: #FFF8E8; border-color: #e8d49a; }
+.payoff .py-bet .py-title { color: #B45309; }
+.payoff .py-fill { background: #F5F8FF; }
+.payoff .py-fill .py-title { color: #1d4ed8; }
+.payoff .py-drop { background: #FBEAEA; border-color: #e6c0c0; }
+.payoff .py-drop .py-title { color: #C62828; }
+
+/* === 柳育德：數字推估計算式 === */
+.calc { display: flex; align-items: center; justify-content: center; gap: 18px; flex-wrap: wrap; margin: 30px 0; }
+.calc .num { background: #fff; border: 2px solid #c8d2e6; border-radius: 12px; padding: 24px 30px; text-align: center; min-width: 180px; }
+.calc .num .v { font-size: 46px; font-weight: 900; color: #002598; line-height: 1.1; }
+.calc .num .l { font-size: 24px; color: #3f3f3f; margin-top: 8px; }
+.calc .op { font-size: 44px; font-weight: 700; color: #C49A36; }
+.calc .res { background: #002598; color: #fff; border-radius: 12px; padding: 24px 34px; text-align: center; min-width: 200px; }
+.calc .res .v { font-size: 52px; font-weight: 900; line-height: 1.1; }
+.calc .res .l { font-size: 24px; color: #dbe3ff; margin-top: 8px; }
+
+/* 三來源 / 假說結構小卡 === */
+.src-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; margin-top: 16px; }
+.src-card { background: #F8FAFE; border: 1px solid #dde3ef; border-top: 6px solid #002598; border-radius: 8px; padding: 28px 30px; }
+.src-card .s-h { font-size: 30px; font-weight: 700; color: #002598; margin-bottom: 14px; }
+.src-card .s-b { font-size: 26px; color: #1a1a1a; line-height: 1.6; }
+
+/* === 柳育德 2-1：由下往上層級＋Gap（P3 兩層、P9 三層共用）=== */
+.ladder { display: flex; flex-direction: column; align-items: stretch; gap: 0; margin-top: 16px; }
+.lad-level { border-radius: 12px; padding: 26px 30px; text-align: center; font-weight: 700; font-size: 40px; line-height: 1.3; }
+.lad-level .lad-sub { display: block; font-weight: 400; font-size: 27px; margin-top: 8px; opacity: .9; }
+.lad-bottom { background: #ECEFF7; border: 2px solid #c8d2e6; color: #1a1a1a; }
+.lad-mid { background: #C9D4EE; border: 2px solid #9db0db; color: #002598; }
+.lad-top { background: #002598; color: #fff; }
+.lad-gap { position: relative; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 20px 18px; }
+.lad-gap::before { content: '▲'; color: #c8d2e6; font-size: 26px; line-height: 1; }
+.lad-gap-label { color: #D81E1E; font-size: 36px; font-weight: 900; letter-spacing: 1px; }
+.lad-gap-title { font-size: 27px; font-weight: 700; color: #C49A36; }
+.lad-actions { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+.lad-action { background: #fff; border: 1.5px solid #c8d2e6; border-radius: 999px; padding: 12px 24px; font-size: 30px; color: #1a1a1a; box-shadow: 0 2px 6px rgba(0,0,0,.06); }
+.lad-action b { color: #002598; }
+.lad-gap.slim { padding: 8px 18px; }
+.lad-gap.slim::before { font-size: 22px; }
+
+/* P3 老師金句放大 */
+.keyline { margin-top: 28px; text-align: center; font-size: 40px; font-weight: 700; color: #002598; line-height: 1.4; padding: 20px 24px; border-top: 3px solid #C49A36; }
+
+/* P5 對比欄改一般框（去紅底綠底）＋金句加重 */
+.examples-row.plain .ex-good, .examples-row.plain .ex-bad { background: #fff; border: 2px solid #c8d2e6; }
+.examples-row.plain .ex-good .ex-label, .examples-row.plain .ex-bad .ex-label { color: #002598; }
+.note-quote.em { font-size: 36px; font-weight: 700; font-style: normal; color: #1a1a1a; border-left-width: 8px; }
+
+/* P6–P8 表格放寬＋括號內容換行 */
+.matrix-table.roomy tbody td { padding: 26px 30px; line-height: 1.7; }
+.matrix-table.roomy thead th { padding: 20px 30px; }
+.matrix-table .t-note { display: block; color: #5b6472; margin-top: 8px; font-weight: 400; }
+.matrix-table tbody td.highlight .t-note { color: #3a5bd0; }
+
+/* Co-Shape 2x2：拉開留白、強調最佳時機格 */
+.matrix-table.coshape-2x2 { margin-top: 40px; }
+.matrix-table.coshape-2x2 thead th { padding: 24px 34px; font-size: 28px; text-align: center; }
+.matrix-table.coshape-2x2 thead th:first-child { background: #001a6e; }
+.matrix-table.coshape-2x2 tbody td { padding: 40px 38px; font-size: 31px; line-height: 1.6; }
+.matrix-table.coshape-2x2 tbody td:first-child { width: 26%; font-size: 29px; background: #ECEFF7; color: #002598; vertical-align: middle; }
+.matrix-table.coshape-2x2 .t-note { font-size: 25px; margin-top: 12px; }
+.matrix-table.coshape-2x2 td.cell-spot { background: #FFF6E0; box-shadow: inset 0 0 0 3px #C49A36; }
+.spot-tag { display: inline-block; background: #C49A36; color: #fff; font-size: 21px; font-weight: 700; padding: 4px 16px; border-radius: 4px; margin-bottom: 12px; }
+
+/* ===== 2-3 專用版型 ===== */
+
+/* 標題下方引導句（小一級灰字） */
+.sub-lead { font-size: 28px; color: #3f3f3f; line-height: 1.5; margin: 4px 0 14px; }
+
+/* P3 盤點 vs 分析：兩欄藍標頭 + ▸主點(藍)/•子點(灰) 兩層 */
+.tier-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin-top: 24px; }
+.tier-col { border-radius: 12px; overflow: hidden; border: 1px solid #d3dbec; display: flex; flex-direction: column; }
+.tier-head { background: #002598; color: #fff; text-align: center; padding: 16px 20px; }
+.tier-head .zh { font-size: 34px; font-weight: 700; line-height: 1.2; }
+.tier-head .en { font-size: 22px; font-weight: 400; opacity: .85; }
+.tier-body { background: #ECEFF7; padding: 28px 32px; min-height: 380px; flex: 1; }
+.tier-body .t-main { font-size: 29px; font-weight: 700; color: #002598; line-height: 1.45; margin: 18px 0 8px; padding-left: 32px; text-indent: -32px; }
+.tier-body .t-main:first-child { margin-top: 0; }
+.tier-body .t-main::before { content: '▸ '; }
+.tier-body .t-sub { font-size: 26px; color: #3f3f3f; line-height: 1.45; margin: 6px 0 6px 36px; padding-left: 24px; text-indent: -24px; }
+.tier-body .t-sub::before { content: '• '; color: #8a93a6; font-weight: 700; }
+.warn-line { text-align: center; color: #C62828; font-size: 28px; font-weight: 700; margin-top: 26px; line-height: 1.5; }
+
+/* P4 MECE 視覺：重疊圈(NOT MECE) vs 乾淨分層(MECE) */
+.mece-def { text-align: center; margin: 6px 0 22px; }
+.mece-def .md-en { font-size: 30px; font-weight: 700; color: #002598; }
+.mece-def .md-zh { font-size: 26px; color: #3f3f3f; margin-top: 6px; }
+.mece-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.mece-card { border-radius: 12px; overflow: hidden; border: 1px solid #d3dbec; }
+.mece-card .mc-head { color: #fff; text-align: center; font-size: 30px; font-weight: 700; padding: 14px 20px; }
+.mece-card.bad .mc-head { background: #7c7f88; }
+.mece-card.good .mc-head { background: #002598; }
+.mece-card .mc-body { background: #f4f6fb; padding: 26px; min-height: 380px; }
+.venn { position: relative; width: 430px; height: 360px; margin: 0 auto; }
+.venn .vc { position: absolute; width: 200px; height: 200px; border-radius: 50%; display: flex; color: #fff; font-size: 28px; font-weight: 700; }
+.venn .vc.v1 { background: rgba(139,107,196,.85); left: 0; top: 20px; align-items: center; justify-content: flex-start; padding-left: 26px; }
+.venn .vc.v2 { background: rgba(243,156,84,.85); left: 190px; top: 35px; align-items: flex-start; justify-content: flex-end; padding: 30px 26px 0 0; }
+.venn .vc.v3 { background: rgba(82,176,140,.85); left: 95px; top: 150px; align-items: flex-end; justify-content: center; padding-bottom: 28px; }
+.mece-cap { text-align: center; font-size: 25px; color: #3f3f3f; margin-top: 14px; }
+.mece-rows { display: flex; flex-direction: column; gap: 12px; }
+.mece-rows .mr { color: #fff; text-align: center; border-radius: 8px; padding: 18px 18px; font-size: 26px; font-weight: 600; }
+.mece-rows .mr:nth-child(1) { background: #5b8def; }
+.mece-rows .mr:nth-child(2) { background: #3f6fd1; }
+.mece-rows .mr:nth-child(3) { background: #284fb0; }
+.mece-rows .mr:nth-child(4) { background: #002598; }
+
+/* P5 四層 Issue Tree（補回 高/低風險、必要/不必要 那一層） */
+.tree4 { display: grid; grid-template-columns: 210px 180px 200px 1fr; column-gap: 22px; row-gap: 14px; align-items: stretch; margin-top: 14px; }
+.tree4 .t4-root { grid-column: 1; grid-row: 1 / span 4; background: #002598; color: #fff; border-radius: 12px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 30px; font-weight: 700; line-height: 1.3; }
+.tree4 .t4-l1 { grid-column: 2; background: #002598; color: #fff; border-radius: 10px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 27px; font-weight: 700; }
+.tree4 .t4-l1.inc { grid-row: 1 / span 2; }
+.tree4 .t4-l1.dec { grid-row: 3 / span 2; }
+.tree4 .t4-l2 { grid-column: 3; background: #e3ebfb; color: #002598; border: 1.5px solid #b9c9ee; border-radius: 8px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 25px; font-weight: 700; padding: 8px; }
+.tree4 .t4-leaf { grid-column: 4; background: #fff; border: 1.5px solid #dde3ef; border-radius: 8px; padding: 12px 22px; font-size: 24px; color: #3f3f3f; line-height: 1.4; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+.tree-note { font-size: 27px; color: #3f3f3f; line-height: 1.5; margin-top: 18px; text-align: center; }
+.tree-note.big { font-size: 32px; color: #1a1a1a; font-weight: 500; margin-top: 26px; }
+
+/* P6 三條判斷準則編號卡 */
+.num-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 14px; }
+.num-card { background: #fff; border: 1.5px solid #d3dbec; border-radius: 14px; padding: 26px 30px; }
+.num-card .nc-num { font-size: 58px; font-weight: 900; color: #002598; line-height: 1; margin-bottom: 14px; }
+.num-card .nc-text { font-size: 28px; font-weight: 700; color: #002598; line-height: 1.45; }
+
+/* P8 效益×可行性：左乾淨2×2 + 右舉例清單 */
+.payoff-2col { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: stretch; margin-top: 20px; }
+.payoff.compact { height: 600px; margin-top: 0; }
+.payoff.teacher .py-cell { align-items: center; justify-content: center; text-align: center; }
+.payoff.teacher .py-cell .py-title { margin-bottom: 0; font-size: 36px; }
+.payoff.teacher .py-y, .payoff.teacher .py-x { font-size: 30px; }
+.payoff.teacher .py-win { background: #002598; border-color: #002598; }
+.payoff.teacher .py-win .py-title { color: #fff; }
+.payoff.teacher .py-bet { background: #eef2fb; border-color: #cdd8ef; }
+.payoff.teacher .py-bet .py-title { color: #5b6b8c; }
+.payoff.teacher .py-drop { background: #f3f4f7; border-color: #dcdfe6; }
+.payoff.teacher .py-drop .py-title { color: #9aa0ac; }
+.payoff.teacher .py-fill { background: #fff; border-color: #d3dbec; }
+.payoff.teacher .py-fill .py-title { color: #3f3f3f; }
+.po-ex { display: flex; flex-direction: column; justify-content: space-between; height: 100%; }
+.po-ex .pe-title { font-size: 31px; font-weight: 700; color: #002598; margin-bottom: 8px; }
+.po-ex .pe-item { margin: 0; }
+.po-ex .pe-item .pe-h { font-size: 30px; font-weight: 700; color: #002598; padding-left: 34px; text-indent: -34px; line-height: 1.4; }
+.po-ex .pe-item .pe-h::before { content: '▸ '; }
+.po-ex .pe-item .pe-d { font-size: 27px; color: #3f3f3f; margin-left: 34px; margin-top: 4px; line-height: 1.4; }
+.po-ex .pe-item.drop .pe-h { color: #8a8f99; }
+
+/* ===== 2-4 專用版型 ===== */
+
+/* 通用：頁籤外的兩欄頭灰／綠變體（沿用 2-3 的 tier-cols/tier-col/tier-head/tier-body） */
+.tier-head.gray { background: #7c7f88; }
+.tier-head.green { background: #2E7D32; }
+.tier-cols.auto .tier-body { min-height: 0; }
+
+/* P3 假說結構：左灰底純文字、右藍底分層（我判斷／因為／所以驗證） */
+.scene-line { text-align: center; font-size: 28px; color: #3f3f3f; margin: 14px 0 6px; }
+.hyp-plain { font-size: 27px; color: #3f3f3f; line-height: 1.7; }
+.hyp-label { font-size: 28px; font-weight: 700; color: #002598; margin: 16px 0 6px; }
+.hyp-label:first-child { margin-top: 0; }
+.hyp-line { font-size: 26px; color: #3f3f3f; line-height: 1.4; margin: 0 0 6px 18px; }
+.hyp-item { font-size: 26px; color: #3f3f3f; line-height: 1.4; padding-left: 30px; text-indent: -30px; margin: 0 0 6px 18px; }
+.hyp-item::before { content: '▸ '; color: #002598; }
+/* P3 緊湊（避免內容過多溢出） */
+.p3compact .warn-line { margin: 0 0 4px; font-size: 28px; }
+.p3compact .def-text { font-size: 28px; line-height: 1.45; margin: 2px 0; }
+.p3compact .def-text b { color: #002598; }
+.p3compact .def-label { margin-bottom: 2px; }
+.p3compact .scene-line { margin: 2px 0; }
+.p3compact .tier-cols { margin-top: 12px; }
+.p3compact .tier-head { padding: 10px 20px; }
+.p3compact .tier-head .zh { font-size: 31px; }
+.p3compact .tier-body { padding: 14px 26px; }
+.p3compact .hyp-plain { font-size: 27px; line-height: 1.55; }
+.p3compact .hyp-label { margin: 6px 0 3px; }
+.p3compact .hyp-label:first-child { margin-top: 0; }
+.p3compact .hyp-line { font-size: 26px; line-height: 1.35; margin: 0 0 3px 18px; }
+.p3compact .hyp-item { font-size: 26px; line-height: 1.35; margin: 0 0 3px 18px; }
+
+/* 通用 ▸ 條列（P6 內外部資料、P9 三來源共用） */
+.src-list { margin: 0; padding: 0; list-style: none; }
+.src-list .si { font-size: 26px; color: #3f3f3f; line-height: 1.45; padding-left: 32px; text-indent: -32px; margin-bottom: 12px; }
+.src-list .si::before { content: '▸ '; color: #002598; }
+.src-list .si.strong { font-weight: 700; color: #1a1a1a; }
+.src-list .si.note { color: #002598; font-weight: 700; }
+.tier-col.green .src-list .si::before { color: #2E7D32; }
+
+/* P5 三來源圓餅交集（Venn） */
+.three-src .top-line { text-align: center; font-size: 30px; color: #3f3f3f; margin: 4px 0 0; }
+.three-src .grid { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+.three-src .lbl .t { font-size: 38px; font-weight: 700; margin-bottom: 8px; }
+.three-src .lbl .d { font-size: 28px; color: #3f3f3f; }
+.three-src .lbl.left { text-align: right; padding-right: 16px; }
+.three-src .lbl.right { text-align: left; padding-left: 16px; }
+.three-src .lbl.research .t { color: #002598; }
+.three-src .lbl.exp .t { color: #2E7D32; }
+.venn3 { position: relative; width: 540px; height: 470px; margin: 0 auto; }
+.venn3 .vc3 { position: absolute; width: 300px; height: 300px; border-radius: 50%; }
+.venn3 .vc3.research { background: rgba(59,91,191,.70); left: 0; top: 0; }
+.venn3 .vc3.exp { background: rgba(74,158,127,.70); left: 240px; top: 0; }
+.venn3 .vc3.est { background: rgba(232,163,61,.72); left: 120px; top: 170px; }
+.venn3 .v3-center { position: absolute; left: 0; right: 0; top: 200px; text-align: center; font-size: 40px; font-weight: 700; color: #C62828; z-index: 2; }
+.three-src .bottom-lbl { text-align: center; margin-top: 6px; }
+.three-src .bottom-lbl .t { font-size: 38px; font-weight: 700; color: #B45309; }
+.three-src .bottom-lbl .d { font-size: 28px; color: #3f3f3f; }
+.three-src .concl { text-align: center; font-size: 30px; font-weight: 700; color: #002598; margin-top: 12px; }
+
+/* P9 三來源套入卡（研究藍／經驗綠／推估金，頭色塊 + ▸ 條列 + 來源標粗） */
+.main-hyp { background: #ECEFF7; border-left: 8px solid #002598; border-radius: 8px; padding: 20px 28px; font-size: 28px; color: #1a1a1a; line-height: 1.5; margin-bottom: 16px; }
+.main-hyp b { color: #002598; }
+.hyp3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; align-items: stretch; }
+.h3-card { border: 1px solid #d3dbec; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+.h3-head { color: #fff; text-align: center; font-size: 30px; font-weight: 700; padding: 14px; }
+.h3-card.research .h3-head { background: #002598; }
+.h3-card.exp .h3-head { background: #2E7D32; }
+.h3-card.est .h3-head { background: #C49A36; }
+.h3-body { padding: 22px 24px; background: #fff; flex: 1; }
+.h3-body .si { font-size: 24px; margin-bottom: 12px; padding-left: 28px; text-indent: -28px; }
+.h3-card.research .si b { color: #002598; }
+.h3-card.exp .h3-body .si::before, .h3-card.exp .si b { color: #2E7D32; }
+.h3-card.est .h3-body .si::before, .h3-card.est .si b { color: #B45309; }
+
+/* ===== 2-5 專用版型 ===== */
+.tier-head.red { background: #C62828; }
+
+/* P2 不是/是：欄內分塊 */
+.nb-block { margin-bottom: 18px; }
+.nb-block:last-child { margin-bottom: 0; }
+.nb-h { font-size: 28px; font-weight: 700; color: #1a1a1a; margin-bottom: 6px; }
+.nb-t { font-size: 25px; color: #3f3f3f; line-height: 1.55; }
+
+/* P3 確定性光譜（綠/黃/紅，每欄兩格） */
+.spec3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin-top: 20px; margin-bottom: 26px; }
+.spec-col { display: flex; flex-direction: column; gap: 14px; }
+.spec-head { color:#fff; text-align:center; font-size:28px; font-weight:700; padding:14px; border-radius:8px; }
+.spec-cell { border:2px solid; border-radius:8px; padding:18px 22px; flex:1; }
+.spec-q { font-size:26px; font-weight:700; margin-bottom:6px; }
+.spec-t { font-size:24px; color:#3f3f3f; line-height:1.5; }
+.spec-col.g .spec-head{background:#2E7D32} .spec-col.g .spec-cell{border-color:#9cc4a3} .spec-col.g .spec-q{color:#2E7D32}
+.spec-col.y .spec-head{background:#C49A36} .spec-col.y .spec-cell{border-color:#e3cd8f} .spec-col.y .spec-q{color:#A9791A}
+.spec-col.r .spec-head{background:#C62828} .spec-col.r .spec-cell{border-color:#e3a9a9} .spec-col.r .spec-q{color:#C62828}
+
+/* P4 / P12 兩軸標籤 + 風險框 + 提問 */
+.axis-lead { font-size:26px; color:#1a1a1a; font-weight:600; margin-bottom:12px; line-height:1.5; }
+.axis-row { font-size:25px; color:#3f3f3f; line-height:1.5; margin-bottom:8px; }
+.axis-row .k { font-weight:700; color:#002598; }
+.tier-col.green .axis-row .k { color:#2E7D32; }
+.risk-box { background:#FFF8E8; border:1.5px solid #e8d49a; border-radius:10px; padding:18px 28px; font-size:25px; color:#3f3f3f; line-height:1.5; margin-top:18px; }
+.risk-box .k { font-weight:700; color:#A9791A; }
+.q-lead { font-size:28px; font-weight:700; color:#1a1a1a; margin-bottom:16px; line-height:1.5; }
+
+/* P5 範例換行 */
+.kta-eg { display:block; margin-top:8px; font-size:24px; color:#525252; }
+
+/* P7–P11 MVP 六色光譜（漸進揭露） */
+.mvp-spec { display:grid; grid-template-columns:repeat(6,1fr); gap:12px; margin-top:18px; }
+.mvp-card { border-radius:8px; overflow:hidden; border:1px solid #e0e0e0; display:flex; flex-direction:column; min-height:420px; }
+.mvp-head { color:#fff; padding:14px 14px; }
+.mvp-head .n { font-size:25px; font-weight:700; display:block; }
+.mvp-head .en { font-size:18px; opacity:.92; display:block; }
+.mvp-body { padding:20px 16px; background:#fff; flex:1; font-size:24px; color:#3f3f3f; line-height:1.55; }
+.mvp-body .time { display:block; margin-top:14px; color:#1a1a1a; font-weight:700; }
+.mvp-body .with { display:block; margin-top:10px; font-weight:700; }
+.mvp-card.m1 .mvp-head{background:#1d4ed8} .mvp-card.m1 .with{color:#1d4ed8}
+.mvp-card.m2 .mvp-head{background:#1f7a8c} .mvp-card.m2 .with{color:#1f7a8c}
+.mvp-card.m3 .mvp-head{background:#2E7D32} .mvp-card.m3 .with{color:#2E7D32}
+.mvp-card.m4 .mvp-head{background:#C49A36} .mvp-card.m4 .with{color:#A9791A}
+.mvp-card.m5 .mvp-head{background:#E8821E} .mvp-card.m5 .with{color:#E8821E}
+.mvp-card.m6 .mvp-head{background:#C62828} .mvp-card.m6 .with{color:#C62828}
+.mvp-card.ghost { border:1px dashed #cfd5df; background:#f1f3f7; }
+.mvp-card.ghost .mvp-head{ background:#c4cad6; }
+.mvp-card.ghost .mvp-body{ visibility:hidden; }
+.mvp-scale { margin-top:26px; height:16px; border-radius:8px; background:linear-gradient(90deg,#1d4ed8,#1f7a8c,#2E7D32,#C49A36,#E8821E,#C62828); }
+.mvp-scale-cap { display:flex; justify-content:space-between; font-size:24px; font-weight:700; margin-top:8px; }
+.mvp-scale-cap .l{color:#1d4ed8} .mvp-scale-cap .r{color:#C62828}
+.mvp-principle { margin-top:16px; font-size:25px; color:#3f3f3f; line-height:1.5; text-align:center; }
+
+/* P13 驗證後行動：三色卡 + 決策框 */
+.act3 { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:16px; align-items:stretch; }
+.act-card { border-radius:10px; overflow:hidden; border:1px solid #e0e0e0; display:flex; flex-direction:column; }
+.act-head { color:#fff; padding:16px 22px; }
+.act-head .t{font-size:30px;font-weight:700;display:block;} .act-head .s{font-size:23px;opacity:.92;display:block;}
+.act-body{ padding:20px 22px; background:#fff; flex:1; font-size:25px; color:#3f3f3f; line-height:1.55; }
+.act-key{ margin-top:14px; padding:14px 16px; border-radius:6px; background:#f1f3f7; font-weight:700; font-size:25px; line-height:1.5; color:#1a1a1a; }
+.act-card.a-green .act-key{ border-left:6px solid #2E7D32; }
+.act-card.a-amber .act-key{ border-left:6px solid #C49A36; }
+.act-card.a-red .act-key{ border-left:6px solid #C62828; }
+.act-card.a-green .act-head{background:#2E7D32}
+.act-card.a-amber .act-head{background:#C49A36}
+.act-card.a-red .act-head{background:#C62828}
+.decision-box{ border:1.5px solid #b8c4e6; border-radius:10px; padding:18px 26px; margin-top:18px; background:#F8FAFE; }
+.decision-box .dt{font-weight:700;color:#002598;font-size:26px;margin-bottom:10px;}
+.decision-box .dr{font-size:24px;line-height:1.5;margin-bottom:6px;color:#3f3f3f;}
+.decision-box .dr b{font-weight:700;}
+.dr.pass b{color:#2E7D32} .dr.pivot b{color:#A9791A} .dr.kill b{color:#C62828}
+
+/* P14 案例六欄表 */
+.wb-box{ background:#FFF8E8; border:1.5px solid #e8d49a; border-radius:8px; padding:16px 24px; font-size:24px; color:#3f3f3f; line-height:1.5; margin:10px 0 16px; }
+.wb-box .k{font-weight:700;color:#A9791A;}
+.case-table th:first-child, .case-table td:first-child{ width:84px; text-align:center; }
+.case-table th, .case-table td{ font-size:22px; padding:14px 14px; line-height:1.5; }
+
+/* ===== 2-6 專用版型 ===== */
+/* 黃底重點框（P2 關鍵、P3/4/5 一句話） */
+.hl-box{ background:#FFF8E8; border:1.5px solid #e8d49a; border-radius:8px; padding:16px 26px; font-size:26px; color:#3f3f3f; line-height:1.5; margin-top:18px; }
+.hl-box .k{ font-weight:700; color:#A9791A; }
+
+/* P2 六要素色卡（章節放大 + 方法論） */
+.elem6 { display:grid; grid-template-columns:repeat(6,1fr); gap:14px; margin-top:18px; }
+.el-card { border:1px solid #e0e0e0; border-radius:8px; overflow:hidden; display:flex; flex-direction:column; }
+.el-head { color:#fff; padding:16px 12px; text-align:center; }
+.el-head .num { font-size:46px; font-weight:900; line-height:1; display:block; }
+.el-head .nm { font-size:25px; font-weight:700; margin-top:10px; display:block; }
+.el-body { background:#fff; flex:1; padding:16px 14px; }
+.el-src { font-size:22px; color:#525252; }
+.el-src b { color:#1a1a1a; }
+.el-method { font-size:22px; color:#3f3f3f; line-height:1.45; margin-top:14px; }
+.el-method .ml { display:block; font-weight:700; color:#A9791A; font-size:20px; margin-bottom:4px; letter-spacing:1px; }
+.el-card.e1 .el-head{background:#002598} .el-card.e2 .el-head{background:#2E7D32} .el-card.e3 .el-head{background:#C49A36}
+.el-card.e4 .el-head{background:#001a6e} .el-card.e5 .el-head{background:#C62828} .el-card.e6 .el-head{background:#6b3fa0}
+
+/* P9 撰寫原則三色卡（沿用 act3，補藍頭、置中標題、內文層級） */
+.act-card.a-blue .act-head{ background:#002598; }
+.act-head.center{ text-align:center; }
+.act-lead{ font-weight:700; font-size:28px; color:#1a1a1a; margin-bottom:8px; }
+.act-desc{ font-size:24px; color:#3f3f3f; line-height:1.55; margin-bottom:12px; }
+
+/* P7/P8 單一來源框拉滿對齊 */
+.examples-row.single .ex-good{ flex:1 1 100%; width:100%; }

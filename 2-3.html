@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>柳育德｜2-3 A copy 審核</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif; margin: 0; background: #f4f5f7; color: #1f2937; font-size: 14px; }
+  header { background: #1f2937; color: #fff; padding: 12px 20px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; position: sticky; top: 0; z-index: 100; }
+  header h1 { font-size: 15px; margin: 0; font-weight: 600; }
+  header .meta { font-size: 12px; color: #cbd5e1; }
+  header .btns { margin-left: auto; display: flex; gap: 8px; }
+  header button { padding: 6px 12px; border: 0; border-radius: 4px; cursor: pointer; font-size: 12px; color: #fff; }
+  .btn-save { background: #10b981; }
+  .btn-export { background: #3b82f6; }
+  .btn-print { background: #f59e0b; }
+  .btn-reset { background: #9333ea; }
+  .savetime { font-size: 12px; color: #cbd5e1; margin-left: 8px; }
+  .wrap { max-width: 1840px; margin: 0 auto; padding: 16px; display: grid; grid-template-columns: minmax(380px, 46%) 1fr; grid-template-rows: auto 1fr; column-gap: 16px; row-gap: 10px; align-items: start; }
+  .stage { grid-column: 1; grid-row: 1 / span 2; position: sticky; top: 60px; height: calc(100vh - 80px); display: flex; flex-direction: column; gap: 12px; }
+  .fbhead { grid-column: 2; grid-row: 1; }
+  #t { grid-column: 2; grid-row: 2; align-self: start; }
+  .col-video { width: 100%; }
+  .col-slide { width: 100%; min-height: 0; flex: 1; display: flex; flex-direction: column; }
+  @media (max-width: 1200px) { .wrap { display: block; } .stage { position: static; height: auto; } .col-slide { display: block; } .framewrap { display: block; } .frameratio { aspect-ratio: auto; height: auto; padding-top: 56.25%; } }
+  .videobox { background: #000; border-radius: 8px 8px 0 0; overflow: hidden; }
+  video { width: 100%; display: block; max-height: 36vh; background: #000; }
+  .scrubrow { background: #fff; border: 1px solid #e5e7eb; border-bottom: 0; padding: 8px 14px 2px; display: flex; align-items: center; gap: 10px; }
+  .scrubrow input[type=range] { flex: 1; height: 6px; cursor: pointer; accent-color: #dc2626; }
+  .scrubrow .time { font-family: "SF Mono", Menlo, monospace; font-size: 12px; color: #1f2937; min-width: 110px; text-align: right; }
+  .ctrl { background: #fff; border: 1px solid #e5e7eb; border-top: 0; border-radius: 0 0 8px 8px; padding: 8px 14px 12px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .ctrl button { padding: 6px 10px; background: #475569; color: #fff; border: 0; border-radius: 4px; cursor: pointer; font-size: 12px; }
+  .ctrl button.play { background: #1f2937; min-width: 44px; font-size: 14px; }
+  .ctrl button.markStart { background: #dc2626; }
+  .ctrl button.markEnd { background: #ef4444; }
+  .ctrl select { padding: 5px; border-radius: 4px; border: 1px solid #cbd5e1; }
+  .ctrl .pending { font-size: 12px; color: #b91c1c; font-weight: 600; margin-left: 4px; }
+  .slidehead { display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid #e5e7eb; border-bottom: 0; border-radius: 8px 8px 0 0; padding: 8px 12px; }
+  .slidehead .lbl { font-weight: 600; font-size: 13px; }
+  .slidehead .pg { font-family: "SF Mono", Menlo, monospace; font-size: 12px; color: #b45309; }
+  .slidehead button { padding: 4px 10px; background: #475569; color: #fff; border: 0; border-radius: 4px; cursor: pointer; font-size: 12px; }
+  .slidehead .sync { margin-left: auto; font-size: 12px; color: #4b5563; display: flex; align-items: center; gap: 4px; cursor: pointer; }
+  .slidehead a { font-size: 12px; color: #2563eb; text-decoration: none; }
+  .framewrap { background: #fff; border: 1px solid #e5e7eb; border-radius: 0 0 8px 8px; overflow: hidden; flex: 1; min-height: 0; display: flex; justify-content: center; }
+  .frameratio { position: relative; height: 100%; aspect-ratio: 16 / 9; max-width: 100%; background: #fff; }
+  .frameratio iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .fbhead { display: flex; align-items: center; gap: 12px; margin: 0 0 8px; flex-wrap: wrap; }
+  .fbhead h2 { font-size: 15px; margin: 0; }
+  .fbhead .count { font-size: 12px; color: #6b7280; }
+  .fbhead .tools { margin-left: auto; display: flex; gap: 8px; }
+  .fbhead .tools button { padding: 5px 10px; background: #e5e7eb; border: 0; border-radius: 4px; cursor: pointer; font-size: 12px; }
+  .fbhead .tools .btn-col { background: #cffafe; color: #0e7490; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; font-size: 13px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+  th, td { padding: 9px 12px; border-bottom: 1px solid #eef0f3; vertical-align: top; text-align: left; }
+  th { background: #f3f4f6; font-weight: 600; color: #374151; position: relative; white-space: nowrap; }
+  th .colctl { display: inline-flex; gap: 3px; margin-left: 6px; vertical-align: middle; }
+  th .colctl button { font-size: 10px; line-height: 1; border: 0; border-radius: 3px; cursor: pointer; padding: 2px 5px; }
+  th .colctl .addcol { background: #cffafe; color: #0e7490; }
+  th .colctl .delcol { background: #fee2e2; color: #b91c1c; }
+  th .colname { outline: none; }
+  th .colname:focus { background: #fff; box-shadow: 0 0 0 2px #93c5fd; border-radius: 3px; padding: 0 2px; }
+  td.range { font-family: "SF Mono", Menlo, monospace; font-size: 12px; white-space: nowrap; color: #1d4ed8; cursor: pointer; min-width: 130px; }
+  td.range:hover { background: #eff6ff; }
+  td.slide { font-family: "SF Mono", Menlo, monospace; font-size: 13px; text-align: center; min-width: 70px; color: #b45309; cursor: pointer; }
+  td.slide:hover { background: #fffbeb; }
+  td.fb { width: 100%; }
+  td.fb:focus, td.extra:focus, td.slide:focus { outline: 2px solid #93c5fd; outline-offset: -2px; border-radius: 3px; }
+  td.extra { min-width: 90px; }
+  td.act { white-space: nowrap; text-align: center; min-width: 72px; }
+  td.act button { padding: 3px 8px; background: #fee2e2; color: #b91c1c; border: 0; border-radius: 3px; cursor: pointer; font-size: 12px; margin: 0 1px; }
+  td.act .addbtn { background: #dcfce7; color: #15803d; }
+  th.slide-h, th.act-h { text-align: center; }
+  tr:last-child td { border-bottom: 0; }
+  .empty td { text-align: center; color: #9ca3af; font-style: italic; padding: 20px; }
+  @media print {
+    header, .scrubrow, .ctrl, .fbhead .tools, td.act, th.act-h, th .colctl, .slidehead { display: none !important; }
+    body { background: #fff; }
+    .wrap { max-width: 100%; padding: 0; display: block; }
+    .stage { display: none; }
+    table { box-shadow: none; border: 1px solid #000; font-size: 11px; }
+    th, td { border: 1px solid #888; }
+    th { background: #e5e7eb !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    tr { page-break-inside: avoid; }
+    @page { margin: 14mm; }
+  }
+</style>
+<style>.stage { height: auto !important; }.framewrap { flex: none !important; }.frameratio { height: auto !important; width: 100%; aspect-ratio: 16 / 9; }</style></head>
+<body>
+<header>
+<h1>柳育德｜決策力課程</h1>
+<span class="meta">2-3 選項盤點與分析：看清楚所有路徑再選擇｜A copy 剪輯腳本（剪輯師版）</span>
+
+<div class="btns"><button class="btn-print" onclick="window.print()">列印 PDF</button></div>
+</header>
+<div class="wrap">
+<div class="stage">
+
+<div class="col-slide">
+<div class="slidehead">
+<span class="lbl">簡報</span>
+<span class="pg" id="pg">P11 / 11</span>
+<button onclick="prevSlide()">‹ 上頁</button>
+<button onclick="nextSlide()">下頁 ›</button>
+
+<a href="簡報/單元2-3_問題盤點與分析_v1.html" target="_blank">原檔 ↗</a>
+</div>
+<div class="framewrap">
+<div class="frameratio">
+<iframe id="sf" src="簡報/單元2-3_問題盤點與分析_v1.html?embed=1" title="簡報"></iframe>
+</div>
+</div>
+</div>
+</div>
+<div class="fbhead">
+<h2>審核回饋</h2>
+<span class="count" id="count">25 則</span>
+
+</div>
+<table id="t"><thead>
+<tr><th>影片區間（起–訖）</th><th class="slide-h">簡報頁</th><th>回饋內容</th></tr>
+</thead>
+<tbody id="tb"><tr><td class="range"><br/></td><td class="slide" onclick="jumpPageFromCell(this)" title="點擊跳到該簡報頁"><br/></td><td class="fb">新商業學校 Logo 動畫（需有配樂）</td></tr><tr><td class="range"></td><td class="slide" onclick="jumpPageFromCell(this)" title="點擊跳到該簡報頁"></td><td class="fb">課程單元頁<br/>1. 置換為新版頁面<br/>2. 需有配樂</td></tr><tr><td class="range"></td><td class="slide" onclick="jumpPageFromCell(this)" title="點擊跳到該簡報頁"></td><td class="fb">影片子母框需要放老師的 title<br/><br/>元智大學 EMBA 副執行長<br/>柳育德</td></tr><tr><td class="range">00:00-00:15</td><td class="slide" onclick="jumpPageFromCell(this)" title="點擊跳到該簡報頁">1</td><td class="fb"></td></tr><tr><td class="range">00:16-01:29</td><td class="slide" onclick="jumpPageFromCell(this)" title="點擊跳到該簡報頁">2</td><td class="fb"></td></tr><tr><td class="range">01:30-01:55</td><td class="slide" onclick="jumpPageFromCell(this)" title="點擊跳到該簡報頁">3</td><td class="fb"></td></tr><tr><td class="range">01:56-02:12</td><td class="slide" onclick="jumpPageFromCell(this)" title="點擊跳到該簡報頁">4</td><td class="fb"></td></tr><tr><td class="range">02:12-02:12</td><td class="slide" onclick="jumpPageFromCell(this)" title="點擊跳到該簡報頁">X</td><td class="fb">刪除第一個 Exclusive 的嘴ㄆㄧㄚ</td></tr><tr><td class="range">02:12-03:26</td><td class="slide" onclick="jumpPageFromCell(this)" title="點擊跳到該簡報頁">4</td><td class="fb"></td></tr><tr><td class="range">03:27-03:57</td><td class="slide" onclick="jumpPageFromCell(this)" title="點擊跳到該簡報頁">5</td><td class="fb"></td></tr><tr><td class="range">03:57-03:58 </td><td class="slide" onclick="jumpPageFromCell(this)" title="點擊跳到該簡報頁">X</td><td class="fb">刪除「每個人的屬性可能不太一樣」</td></tr><tr><td class="range">03:59-04:49</td><td class="slide" onclick="jumpPageFromCell(this)" title="點擊跳到該簡報頁">5</td><td class="fb"></td></tr><tr><td class="range">05:00-05:27</td><td class="slide" onclick="jumpPageFromCell(this)" title="點擊跳到該簡報頁">6</td><td class="fb"></td></tr><tr><td class="range">05:27-05:30</td><td class="slide" onclick="jumpPageFromCell(this)" title="點擊跳到該簡報頁">X</td><td class="fb">刪除「不要遺漏⋯⋯一般我建議」</td></tr><tr><td class="range">05:30-05:49</td><td class="slide" onclick="jumpPageFromCell(this)" title="點擊跳到該簡報頁">6</td><td class="fb"></td></tr><tr><td class="range">05:49-05:50</td><td class="slide" onclick="jumpPageFromCell(this)" title="點擊跳到該簡報頁">X</td><td class="fb">中間有一個清喉嚨的聲音</td></tr><tr><td class="range">05:50-06:19</td><td class="slide" onclick="jumpPageFromCell(this)" title="點擊跳到該簡報頁">6</td><td class="fb"></td></tr><tr><td class="range">06:20-07:45</td><td class="slide" onclick="jumpPageFromCell(this)" title="點擊跳到該簡報頁">7</td><td class="fb"></td></tr><tr><td class="range">07:47-09:23</td><td class="slide" onclick="jumpPageFromCell(this)" title="點擊跳到該簡報頁">8</td><td class="fb"></td></tr><tr><td class="range">09:24-09:47</td><td class="slide" onclick="jumpPageFromCell(this)" title="點擊跳到該簡報頁">X</td><td class="fb"></td></tr><tr><td class="range">09:42-09:43</td><td class="slide" onclick="jumpPageFromCell(this)" title="點擊跳到該簡報頁">X</td><td class="fb">刪除：進而去找到</td></tr><tr><td class="range">09:44-09:47</td><td class="slide" onclick="jumpPageFromCell(this)" title="點擊跳到該簡報頁">X</td><td class="fb"></td></tr><tr><td class="range">09:48-10:30</td><td class="slide" onclick="jumpPageFromCell(this)" title="點擊跳到該簡報頁">9 </td><td class="fb"></td></tr><tr><td class="range">10:34-10:40</td><td class="slide" onclick="jumpPageFromCell(this)" title="點擊跳到該簡報頁">10</td><td class="fb">1. 單元學習重點統一放 6 秒，不會有老師口白<br/>2. 需有配樂</td></tr><tr><td class="range"></td><td class="slide" onclick="jumpPageFromCell(this)" title="點擊跳到該簡報頁"></td><td class="fb">新商業學校 Logo 動畫</td></tr></tbody></table>
+</div>
+<script>
+const NPAGES = 11;
+const MAP = [
+  { t: 0, page: 1, title: '封面' },
+  { t: 25, page: 2, title: '痛點：不知從哪下手' },
+  { t: 80, page: 3, title: '盤點 vs 分析' },
+  { t: 115, page: 4, title: 'MECE 概念' },
+  { t: 213, page: 5, title: 'Issue Tree：存錢' },
+  { t: 300, page: 6, title: '拆到哪一層才停' },
+  { t: 385, page: 7, title: '餐廳練習：營業額' },
+  { t: 465, page: 8, title: '效益×可行性取捨矩陣' },
+  { t: 564, page: 9, title: '學習重點' },
+  { t: 588, page: 10, title: '課後行動建議' },
+  { t: 631, page: 11, title: '銜接下一單元' }
+];
+const sf = document.getElementById('sf');
+let curIdx = 0, frameReady = false;
+function goToPage(page) {
+  document.getElementById('pg').textContent = 'P' + page + ' / ' + NPAGES;
+  if (frameReady && sf.contentWindow) sf.contentWindow.postMessage({ type: 'goto', page: page }, '*');
+}
+sf.addEventListener('load', () => { frameReady = true; goToPage(MAP[0].page); });
+function prevSlide() { if (curIdx > 0) { curIdx--; goToPage(MAP[curIdx].page); } }
+function nextSlide() { if (curIdx < MAP.length - 1) { curIdx++; goToPage(MAP[curIdx].page); } }
+function jumpPageFromCell(td) {
+  const p = parseInt(td.textContent);
+  if (!p) return;
+  const i = MAP.findIndex(m => m.page === p);
+  if (i >= 0) curIdx = i;
+  goToPage(p);
+}
+</script>
+</body></html>
